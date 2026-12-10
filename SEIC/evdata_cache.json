@@ -1,5 +1,5 @@
 {
-    "last_synced": "2026-12-09 09:10:57",
+    "last_synced": "2026-12-10 02:12:26",
     "sync_interval_hours": 6,
     "total_count": 10,
     "data": {
@@ -71,13 +71,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "-1"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -87,7 +81,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "-1"
+                        ]
                     },
                     "floor_number": "-1",
                     "has_door": 1
@@ -109,14 +109,14 @@
                     },
                     "raw_name": {
                         "color": "white",
+                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ],
-                        "translate": "translation.test.args"
+                        ]
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -742,13 +742,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "1"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -758,7 +752,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "1"
+                        ]
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -781,13 +781,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "2"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -797,7 +791,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "2"
+                        ]
                     },
                     "floor_number": "2",
                     "has_door": 1
@@ -820,13 +820,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "3"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -836,7 +830,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "3"
+                        ]
                     },
                     "floor_number": "3",
                     "has_door": 1
@@ -859,13 +859,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "4"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -875,7 +869,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "4"
+                        ]
                     },
                     "floor_number": "4",
                     "has_door": 1
@@ -898,13 +898,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "5"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -914,7 +908,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "5"
+                        ]
                     },
                     "floor_number": "5",
                     "has_door": 1
@@ -937,13 +937,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "6"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -953,7 +947,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "6"
+                        ]
                     },
                     "floor_number": "6",
                     "has_door": 1
@@ -976,13 +976,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "7"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -992,7 +986,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "7"
+                        ]
                     },
                     "floor_number": "7",
                     "has_door": 1
@@ -1015,13 +1015,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "8"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -1031,7 +1025,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "8"
+                        ]
                     },
                     "floor_number": "8",
                     "has_door": 1
@@ -1054,13 +1054,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "9"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -1070,7 +1064,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "9"
+                        ]
                     },
                     "floor_number": "9",
                     "has_door": 1
@@ -1093,13 +1093,7 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "with": [
-                            {
-                                "fallback": "Floor",
-                                "translate": "customizable_elevators.floor"
-                            },
-                            "10"
-                        ],
+                        "translate": "translation.test.args",
                         "hover_event": {
                             "value": [
                                 {
@@ -1109,7 +1103,13 @@
                             ],
                             "action": "show_text"
                         },
-                        "translate": "translation.test.args"
+                        "with": [
+                            {
+                                "fallback": "Floor",
+                                "translate": "customizable_elevators.floor"
+                            },
+                            "10"
+                        ]
                     },
                     "floor_number": "10",
                     "has_door": 1
@@ -1185,14 +1185,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1214,14 +1214,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1243,14 +1243,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1272,14 +1272,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1301,14 +1301,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1330,14 +1330,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1359,14 +1359,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1388,14 +1388,14 @@
                     },
                     "raw_name": {
                         "color": "white",
-                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ]
+                        ],
+                        "translate": "translation.test.args"
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1876,14 +1876,14 @@
                     },
                     "raw_name": {
                         "color": "white",
+                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "-1"
-                        ],
-                        "translate": "translation.test.args"
+                        ]
                     },
                     "floor_number": "-1",
                     "has_door": 1
@@ -1905,14 +1905,14 @@
                     },
                     "raw_name": {
                         "color": "white",
+                        "translate": "translation.test.args",
                         "with": [
                             {
                                 "fallback": "Floor",
                                 "translate": "customizable_elevators.floor"
                             },
                             "1"
-                        ],
-                        "translate": "translation.test.args"
+                        ]
                     },
                     "floor_number": "1",
                     "has_door": 1
@@ -1922,16 +1922,16 @@
             "serial": "00088-10011-01"
         },
         "serial": [
-            "00034-10011-01",
+            "10165-10036-99",
             "00088-10011-01",
-            "10146-10073-01",
+            "10165-10036-99",
+            "00034-10011-01",
             "10014-10009-01",
-            "10159-10048-01",
-            "10165-10036-99",
-            "10165-10036-99",
+            "10146-10073-01",
             "10131-00316-01",
             "10151-00026-01",
-            "00182-10526-01"
+            "00182-10526-01",
+            "10159-10048-01"
         ]
     }
 }
