@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyundai Elevator Hall Button</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eee;
+        }
+
+        .panel {
+            padding: 40px;
+            background: linear-gradient(145deg, #eee, #fefefe);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px #0008;
+        }
+
+        #hallButton {
+            display: block;
+            width: 120px;
+            height: auto;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="panel">
+        <img
+            id="hallButton"
+            src="img/hy/hy_21_up_off.png"
+            alt="Hyundai Elevator UP Button"
+        >
+    </div>
+
+    <script>
+        const button = document.getElementById("hallButton");
+
+        const imageOff = "img/hy/hy_21_up_off.png";
+        const imageOn = "img/hy/hy_21_up_on.png";
+
+        let isOn = false;
+
+        // ON 이미지 미리 불러오기
+        const preload = new Image();
+        preload.src = imageOn;
+
+        // 버튼 클릭 이벤트
+        button.addEventListener("click", () => {
+            isOn = !isOn;
+
+            button.src = isOn ? imageOn : imageOff;
+        });
+    </script>
+
+</body>
+</html>

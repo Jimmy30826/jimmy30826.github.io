@@ -23,6 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return val;
     }
 
+    const STATUS_MAP = {
+        normal: { text: '정상운행', color: '#059669' },
+        inspecting: { text: '점검·보수중', color: '#d97706' },
+        stopped: { text: '운행정지', color: '#dc2626' },
+        test: { text: '시험운행 (테스트)', color: '#7c3aed' }
+    };
+
     // 기본 수기 메타데이터 Fallback
     const fallbackMetadata = {
         "10131-00316-01": {
@@ -368,14 +375,9 @@ document.addEventListener('DOMContentLoaded', () => {
             let managerName = meta.manager || (isTest ? '기술개발팀 (테스트)' : '미지정 (수기입력 필요)');
             let typeName = meta.type || (isTest ? '시험운행 / 테스트용' : (floorCount >= 5 ? '승객용 / 전망용' : '승객용'));
 
-            // 8. 상태 처리 (-99 시험운행 특수 처리)
-            let status = 'normal';
-            let statusText = '정상운행';
-
-            if (isTest) {
-                status = 'test';
-                statusText = '시험운행 (테스트)';
-            }
+            // 8. 상태 처리 (수기 메타데이터 status 우선, 미지정 시 -99/테스트용 자동 판별)
+            const status = (meta.status && STATUS_MAP[meta.status]) ? meta.status : (isTest ? 'test' : 'normal');
+            const statusText = STATUS_MAP[status].text;
 
             parsed.push({
                 serial: safeValue(serial, '알수없음'),
@@ -734,18 +736,21 @@ document.addEventListener('DOMContentLoaded', () => {
         resultsGrid.innerHTML = list.map(item => {
             let statusClass = 'normal';
             let idBadgeClass = '';
+            let cardClass = '';
 
-            if (item.isTest) {
+            if (item.status === 'test') {
                 statusClass = 'test';
                 idBadgeClass = 'test';
             } else if (item.status === 'inspecting') {
                 statusClass = 'inspecting';
             } else if (item.status === 'stopped') {
                 statusClass = 'stopped';
+                idBadgeClass = 'stopped';
+                cardClass = 'stopped';
             }
 
             return `
-                <article class="ev-card" data-serial="${item.serial}" tabindex="0">
+                <article class="ev-card ${cardClass}" data-serial="${item.serial}" tabindex="0">
                     <div class="ev-card-head">
                         <span class="ev-id-badge ${idBadgeClass}">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -771,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="ev-specs-grid">
                         <div class="spec-cell">
                             <span class="spec-title">운행 속도 (API)</span>
-                            <span class="spec-data" style="color: #2563eb;">${item.speed}</span>
+                            <span class="spec-data" style="color: ${item.status === 'stopped' ? '#dc2626' : '#2563eb'};">${item.speed}</span>
                         </div>
                         <div class="spec-cell">
                             <span class="spec-title">승강로 길이</span>
@@ -830,17 +835,20 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('modal-door-dimensions').textContent = safeValue(item.doorDimensions);
         document.getElementById('modal-hoistway').textContent = safeValue(item.hoistwayLength);
         document.getElementById('modal-speed').textContent = safeValue(item.speed);
-        document.getElementById('modal-status').textContent = safeValue(item.statusText);
+        const modalStatusEl = document.getElementById('modal-status');
+        modalStatusEl.textContent = safeValue(item.statusText);
+        modalStatusEl.style.color = (STATUS_MAP[item.status] || STATUS_MAP.normal).color;
         document.getElementById('modal-manager').textContent = safeValue(item.manager);
         document.getElementById('modal-datapack-id').textContent = safeValue(item.datapackId);
 
-        // Test modal style
+        // Status modal plate style
         const certPlate = document.querySelector('.cert-plate');
         if (certPlate) {
-            if (item.isTest) {
+            certPlate.classList.remove('test', 'stopped');
+            if (item.status === 'test') {
                 certPlate.classList.add('test');
-            } else {
-                certPlate.classList.remove('test');
+            } else if (item.status === 'stopped') {
+                certPlate.classList.add('stopped');
             }
         }
 
@@ -961,6 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const editBuildingInput = document.getElementById('edit-building');
     const editManagerInput = document.getElementById('edit-manager');
     const editTypeSelect = document.getElementById('edit-type');
+    const editStatusSelect = document.getElementById('edit-status');
 
     let currentEditSerial = null;
 
@@ -1174,6 +1183,9 @@ document.addEventListener('DOMContentLoaded', () => {
             Array.from(editTypeSelect.options).forEach(opt => {
                 if(opt.value === (meta.type || item.type)) opt.selected = true;
             });
+            if (editStatusSelect) {
+                editStatusSelect.value = (meta.status && STATUS_MAP[meta.status]) ? meta.status : (item.status || 'normal');
+            }
 
             closeModal(); // Close detail modal
             if(editModal) {
@@ -1209,7 +1221,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: editNameInput.value.trim(),
                 building: editBuildingInput.value.trim(),
                 manager: editManagerInput.value.trim(),
-                type: editTypeSelect.value
+                type: editTypeSelect.value,
+                status: (editStatusSelect && STATUS_MAP[editStatusSelect.value]) ? editStatusSelect.value : 'normal'
             };
 
             // Update in memory
@@ -1235,13 +1248,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.displaySerial = currentEditSerial;
                 }
 
-                if (item.isTest) {
-                    item.statusText = '시험운행 (테스트)';
-                } else {
-                    item.statusText = '정상운행';
-                }
+                item.status = updatedMeta.status;
+                item.statusText = STATUS_MAP[item.status].text;
             }
             
+            updateStats();
             filterAndRender(); // Update UI immediately
 
             // Commit via GitHub Actions Repository Dispatch

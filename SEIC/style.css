@@ -1271,6 +1271,30 @@ body.admin-mode .header {
     border-color: #d8b4fe;
 }
 
+.ev-id-badge.stopped {
+    background: var(--danger-bg);
+    color: #991b1b;
+    border-color: var(--danger-border);
+}
+
+.ev-card.stopped {
+    border-color: var(--danger-border);
+    background: #fffafa;
+}
+
+.ev-card.stopped:hover {
+    border-color: #f87171;
+    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.12), 0 4px 6px -4px rgba(239, 68, 68, 0.08);
+}
+
+.ev-card.stopped .ev-name {
+    color: #7f1d1d;
+}
+
+.ev-card.stopped .ev-specs-grid {
+    background: rgba(254, 242, 242, 0.7);
+}
+
 .ev-name {
     font-size: 1.125rem;
     font-weight: 700;
@@ -1604,6 +1628,24 @@ body.admin-mode .header {
 
 .cert-plate.test .cert-plate-right {
     color: #6b21a8;
+}
+
+.cert-plate.stopped {
+    background: var(--danger-bg);
+    border: 3px solid var(--danger);
+    box-shadow: 0 4px 8px rgba(239, 68, 68, 0.15);
+}
+
+.cert-plate.stopped .cert-plate-left h4 {
+    color: #991b1b;
+}
+
+.cert-plate.stopped .cert-id-number {
+    color: #7f1d1d;
+}
+
+.cert-plate.stopped .cert-plate-right {
+    color: #991b1b;
 }
 
 .cert-table {
